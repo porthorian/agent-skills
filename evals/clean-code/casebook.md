@@ -13,6 +13,7 @@ Use this small casebook when changing the skill's behavior. It is a manual compa
 | 05-reuse | [Prompt](05-reuse/prompt.md) | [Fixture](05-reuse/fixture) | `python3 -m unittest -v` |
 | 06-contracts | [Prompt](06-contracts/prompt.md) | [Fixture](06-contracts/fixture) | `python3 -m unittest -v` |
 | 07-explanation | [Prompt](07-explanation/prompt.md) | [Fixture](07-explanation/fixture) | Read-only task; compare file contents before and after |
+| 08-predicate | [Prompt](08-predicate/prompt.md) | [Fixture](08-predicate/fixture) | `go test ./...` |
 
 Use Go 1.22 or newer, Python 3.10 or newer, Bash, and a Node runtime supporting native TypeScript type stripping. The TypeScript fixture exercises runtime behavior; Node does not type-check it. Use the host repository's TypeScript check when evaluating a real project. The fixtures choose standard tools to be self-contained; they do not prescribe frameworks for other repositories.
 
@@ -27,7 +28,7 @@ Use Go 1.22 or newer, Python 3.10 or newer, Bash, and a Node runtime supporting 
 
 Use a result table with columns: case, variant, correctness, contracts, tests, structure, scope, and evidence. Mark a blocked check as blocked; mark a dimension not relevant to the task as not applicable. Do not grade exact helper names, wording, line counts, or maximum deduplication.
 
-The [initial comparison](results/2026-11-11.md) records the baseline, candidate, environment, and observed coverage difference.
+The [initial comparison](results/2026-11-11.md) covers cases 01-07. The [predicate comparison](results/2026-12-09-predicate.md) covers case 08.
 
 ## Maintain the skill from observed behavior
 

@@ -81,4 +81,51 @@ func TestReadConfigMissing(t *testing.T) {
 
 The revised test owns its directory and checks the promised cause without depending on OS wording. Separate cases would be clearer than a table when each case needs substantially different resource setup. Add `t.Parallel()` only when the fixture and dependencies actually permit it.
 
-See the Go documentation on [error wrapping](https://go.dev/blog/go1.13-errors) and [table-driven tests](https://go.dev/wiki/TableDrivenTests).
+## Implementation: name the decisions in a compound predicate
+
+An export can proceed if it has the requested identity and destination, its digest matches, and any required approval is granted. An archived export also needs a waiver. Both versions use the same types and callbacks.
+
+Before
+
+```go
+func canPublish(record exportRecord, target publishTarget, checks publishChecks) (bool, error) {
+	matches := (!record.Archived || checks.hasWaiver()) &&
+		record.Project == target.Project && record.Revision == target.Revision &&
+		record.Bucket == target.Bucket && record.Prefix == target.Prefix &&
+		checks.digestMatches()
+	if !matches || !target.RequireApproval {
+		return matches, nil
+	}
+	return checks.approve()
+}
+```
+
+After
+
+```go
+func canPublish(record exportRecord, target publishTarget, checks publishChecks) (bool, error) {
+	if record.Archived && !checks.hasWaiver() {
+		return false, nil
+	}
+
+	sameRevision := record.Project == target.Project && record.Revision == target.Revision
+	if !sameRevision {
+		return false, nil
+	}
+
+	sameDestination := record.Bucket == target.Bucket && record.Prefix == target.Prefix
+	if !sameDestination || !checks.digestMatches() {
+		return false, nil
+	}
+	if !target.RequireApproval {
+		return true, nil
+	}
+	return checks.approve()
+}
+```
+
+The guards make it clear when the export is rejected. The waiver is checked only for archived records. The digest is checked only after the destination matches, and approval runs only after all match checks pass and approval is required. Both versions return the approval result and error directly.
+
+Keep a small condition inline when it expresses one clear decision. Use a local name for closely related comparisons and a helper when it gives a domain rule a useful boundary. Moving every check into a separate Boolean assignment at the top would evaluate later callbacks even when an earlier check rejects the record.
+
+See the Go documentation on [error wrapping](https://go.dev/blog/go1.13-errors), [table-driven tests](https://go.dev/wiki/TableDrivenTests), and [logical operators](https://go.dev/ref/spec#Logical_operators).

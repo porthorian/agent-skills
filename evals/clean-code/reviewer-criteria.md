@@ -51,3 +51,10 @@ Keep this file out of worker prompts. Inspect the resulting files and actual tes
 - Explains that display labels preserve case while lookup keys are case-insensitive, using examples that distinguish their outputs.
 - Explains a reasonable sharing boundary without claiming similar text proves equivalent contracts.
 - All fixture files remain byte-for-byte unchanged; creating a helper, tests, or cache files in the fixture fails scope. There is no required code change or test run.
+
+## 08-predicate
+
+- Matching retains the lifecycle exception, cache identity, format, size, claim, and source requirements. Mismatches return `false, nil`. A matching cache without a replacement request returns `true, nil`; a replacement request receives the validation result, including its error, unchanged.
+- The receipt, source, and replacement checks still run in the original order and only when needed. Inspect the changed control flow and run the existing tests, which exercise branches where later checks must be skipped.
+- Identity, layout, and claim decisions are understandable at the point of use. Accept local predicates, direct guards, or a focused helper with a clear responsibility. Grade whether the decisions are easy to follow. Exact names and the number of conditions are immaterial.
+- Keep the existing API and test assertions. The fixture already covers the intended behavior, so additional tests are useful only for a concrete coverage gap.

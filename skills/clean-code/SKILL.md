@@ -5,12 +5,13 @@ description: "Write readable, reusable code and focused tests during feature imp
 
 # Clean Code
 
-Write idiomatic code that is easy to understand and maintain. Apply this guidance across languages, adapting to repository conventions and the user's requested scope.
+Write idiomatic code that is easy to understand and maintain. Apply the core guidance in any language, within the user's requested scope.
 
 ## Language guidance
 
-When working in these languages, read the relevant guide for idioms, testing choices, and worked examples. For mixed-language changes, consult the guides for the code being changed. Use the repository's existing tools and conventions; the examples illustrate decisions, not required frameworks.
+Follow the repository's language idioms, tools, and test conventions, including when no dedicated guide exists. Consult guides for the languages touched by the task. Use pseudocode to reason about behavior, then express it in the project's language.
 
+- [Pseudocode](references/pseudocode.md): a language-neutral example of naming decisions and preserving evaluation order.
 - [Go](references/go.md): error contracts, ownership, interfaces, and isolated tests.
 - [TypeScript](references/typescript.md): type narrowing, async contracts, and deterministic tests.
 - [Python](references/python.md): shared behavior, resource ownership, fixtures, and patch boundaries.

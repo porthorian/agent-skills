@@ -128,4 +128,6 @@ The guards make it clear when the export is rejected. The waiver is checked only
 
 Keep a small condition inline when it expresses one clear decision. Use a local name for closely related comparisons and a helper when it gives a domain rule a useful boundary. Moving every check into a separate Boolean assignment at the top would evaluate later callbacks even when an earlier check rejects the record.
 
+See the [same export decision in pseudocode](pseudocode.md) for the language-neutral control flow.
+
 See the Go documentation on [error wrapping](https://go.dev/blog/go1.13-errors), [table-driven tests](https://go.dev/wiki/TableDrivenTests), and [logical operators](https://go.dev/ref/spec#Logical_operators).

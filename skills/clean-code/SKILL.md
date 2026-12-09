@@ -27,6 +27,8 @@ When working in these languages, read the relevant guide for idioms, testing cho
 - Place shared logic in the module that owns the responsibility or the nearest appropriate shared layer. Prefer cohesive, purpose-specific helpers with explicit dependencies. Avoid catchall utility modules and imports that create cycles or couple unrelated features.
 - Build abstractions around demonstrated needs. Avoid speculative frameworks, configuration switches, or new dependencies introduced solely to remove a few repeated lines. Keep small repetition when sharing would obscure behavior or add coupling; use judgment rather than a fixed repetition threshold.
 - Use names that communicate intent, direct control flow, and focused responsibilities. Extract a helper when it clarifies a meaningful operation or enables real reuse. Use comments for non-obvious intent and constraints, without imposing arbitrary function-size limits.
+- Validate inputs at the boundary that owns the contract. Rely on established types and invariants inside that boundary, and skip duplicate guards.
+- Add checks and fallbacks for realistic failures or explicit contract requirements. Use the existing error path when the current layer has no useful recovery or context to add.
 
 ## Write useful, readable tests
 

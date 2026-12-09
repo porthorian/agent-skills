@@ -1,0 +1,1 @@
+Refactor `matchCache` so a maintainer can quickly see why a cache is rejected and when replacement validation runs. Preserve the return values, callback order, and conditions under which callbacks are skipped. Run the existing tests and keep changes within this fixture.

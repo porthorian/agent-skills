@@ -20,6 +20,16 @@ Determine whether the change solves its stated problem without introducing regre
 
 Read the request, applicable repository guidance, PR description, diff, head and target branch identities, checks, and existing review discussion. Identify the precise local diff or commit range when reviewing local changes; ask only if competing targets cannot be resolved from context.
 
+Record the PR's acceptance criteria and intended scope at the start of the review, and retain that record across review rounds. Hold the accepted scope fixed unless the user explicitly approves expanding it. New feedback, ticket edits, or additional review rounds do not themselves authorize expansion. For local changes, record the equivalent task criteria and scope.
+
+Give each verified finding an implementation disposition, separate from its impact or the overall recommendation:
+
+- **Fix here:** A regression introduced by the diff or the smallest change necessary to satisfy an agreed acceptance criterion that can be addressed within the accepted scope.
+- **Blocking prerequisite:** A material issue that prevents safe delivery but requires a broader subsystem change. Explain the dependency, propose a separate PR, and report the current PR as blocked until the prerequisite is available. Use this disposition rather than Fix here when a safe repair requires broader work.
+- **Follow-up:** Useful work outside the accepted scope that does not prevent safe delivery. Report verified issues even when they are outside scope; keep unrelated pre-existing defects separate in chat under the existing feedback rules.
+
+These dispositions do not authorize implementation. When fixes are separately requested, "fix the feedback" and "review until clean" authorize in-scope fixes only; get approval before implementing broader work. Re-review the exact updated head after fixes. Finish the loop when that head has no actionable in-scope findings, and report any unresolved blocking prerequisite separately rather than expanding the PR or repeating an unfixable loop. A finished in-scope loop does not make a PR with an unresolved prerequisite ready.
+
 Compare the PR author with the authenticated GitHub account for that host before choosing where to deliver feedback. "The user's PR" means they authored it, not that they own its repository. If authorship or the authenticated identity cannot be established, continue the review in chat, explain the limitation, and do not write GitHub feedback until identity is established.
 
 Fetch linked Linear/GitHub tickets and relevant specifications with available read tools. Trace the stated requirements into the implementation and tests. Respect an explicitly documented partial or phased PR scope; identify outstanding requirements without treating intentionally deferred work as a defect in the claimed slice.
@@ -76,7 +86,7 @@ If the review is clean, local-only, explicitly read-only, of unknown authorship,
 Report a concise **ready**, **hold**, or **inconclusive** recommendation with:
 
 - Whether the change solves its stated problem and any material ticket-context limitation.
-- Actionable findings with relevant code locations, evidence, and suggested improvements. Link saved pending comments when applicable; distinguish intentionally chat-only findings from unsaved or unverified feedback.
+- Actionable findings with their implementation dispositions, relevant code locations, evidence, and suggested improvements. Keep inline comments conversational; record dispositions in the coordinator report. Link saved pending comments when applicable; distinguish intentionally chat-only findings from unsaved or unverified feedback.
 - Relevant validation results, the reviewed state, and remaining limits.
 
-Use **hold** for material correctness, requirement, or coverage gaps. Optional improvements alone need not prevent **ready**. Use **inconclusive** when missing context or validation materially prevents a supported assessment. This is a recommendation to the user, not a submitted GitHub decision.
+Use **hold** for material correctness, requirement, or coverage gaps, including unresolved blocking prerequisites. Report prerequisite dependencies separately from remaining in-scope findings. Follow-ups and optional improvements alone need not prevent **ready**. Use **inconclusive** when missing context or validation materially prevents a supported assessment. This is a recommendation to the user, not a submitted GitHub decision.
